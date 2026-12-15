@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#12334a" />
+    <meta name="description" content="Rozklikávací rozpočet obce Stará Huť pro rok 2027. Přehled příjmů, výdajů, investic a rozpočtových změn." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:title" content="Rozpočet obce na rok 2027" />
+    <meta property="og:description" content="Přehledně a srozumitelně o hospodaření naší obce." />
+    <meta property="og:image" content="assets/znak-stara-hut.jpg" />
+    <title>Rozpočet obce na rok 2027 | Stará Huť</title>
+    <link rel="icon" href="assets/znak-stara-hut.jpg" type="image/jpeg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="data.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#obsah">Přejít na obsah</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark"><img src="assets/znak-stara-hut.jpg" alt="Znak obce Stará Huť" /></div>
+          <div>
+            <p class="eyebrow">Obec Stará Huť</p>
+            <h1>Rozpočet obce na rok 2027</h1>
+            <p class="header-subtitle">Přehledně a srozumitelně o hospodaření naší obce.</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <label class="year-select">Rozpočtový rok<select id="year-select" aria-label="Rozpočtový rok"></select></label>
+        </div>
+      </div>
+    </header>
+    <nav class="view-nav" aria-label="Hlavní navigace">
+      <div class="nav-inner" role="tablist" aria-label="Části rozpočtu">
+        <button class="nav-tab is-active" type="button" role="tab" aria-selected="true" data-view="overview">Souhrn</button>
+        <button class="nav-tab" type="button" role="tab" aria-selected="false" data-view="income">Příjmy</button>
+        <button class="nav-tab" type="button" role="tab" aria-selected="false" data-view="expenses">Výdaje</button>
+        <button class="nav-tab" type="button" role="tab" aria-selected="false" data-view="investments">Investice</button>
+        <button class="nav-tab" type="button" role="tab" aria-selected="false" data-view="changes">Rozpočtové změny</button>
+        <button class="nav-tab" type="button" role="tab" aria-selected="false" data-view="about">O rozpočtu</button>
+      </div>
+    </nav>
+    <main id="obsah" class="page-shell" tabindex="-1">
+      <div id="app-error" class="error-state" hidden role="alert"></div>
+      <section id="overview-view" class="view-panel" data-panel="overview" aria-labelledby="overview-title">
+        <div class="section-heading"><div><p class="section-kicker">Celkový pohled</p><h2 id="overview-title">Rozpočet obce v kostce</h2></div><p class="section-note">Hlavní údaje schváleného rozpočtu.</p></div>
+        <div id="kpi-grid" class="kpi-grid" aria-label="Hlavní ukazatele"></div>
+        <div id="balance-callout" class="balance-callout"></div>
+        <div class="dashboard-grid">
+          <article class="panel composition-panel">
+            <div class="panel-heading"><div><p class="panel-kicker">Příjmy</p><h3>Odkud obec získává peníze</h3></div><button class="text-button" type="button" data-open-view="income">Podrobný rozpočet</button></div>
+            <div class="donut-layout"><div id="income-donut" class="donut" role="img"></div><div id="income-legend" class="legend-list" aria-label="Textová alternativa grafu příjmů"></div></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="panel-kicker">Výdaje</p><h3>Na co obec peníze využívá</h3></div><button class="text-button" type="button" data-open-view="expenses">Podrobný rozpočet</button></div>
+            <div id="expense-bars" class="bar-list" aria-label="Největší oblasti výdajů"></div>
+          </article>
+          <article class="panel compact-panel">
+            <div class="panel-heading"><div><p class="panel-kicker">Druh výdajů</p><h3>Provozní výdaje a investice</h3></div><button class="text-button" type="button" data-open-view="investments">Zobrazit investice</button></div>
+            <div id="expense-kind-bars" class="kind-list"></div>
+          </article>
+          <article class="panel compact-panel financing-panel">
+            <div class="panel-heading"><div><p class="panel-kicker">Mimo příjmy a výdaje</p><h3>Financování rozpočtu a splácení dluhů obce <button class="info-button" type="button" aria-expanded="false" data-tooltip="Splátka jistiny snižuje dluh obce. V rozpočtové skladbě patří do financování, proto není zahrnuta mezi výdaje.">i<span class="visually-hidden"> Vysvětlení pojmu</span></button></h3></div></div>
+            <div id="financing-content"></div>
+          </article>
+        </div>
+        <section class="panel top-items-panel" aria-labelledby="top-items-title"><div class="panel-heading"><div><p class="panel-kicker">Příjmy a výdaje</p><h3 id="top-items-title">Největší rozpočtové položky</h3></div></div><div id="top-items" class="top-items-grid"></div></section>
+      </section>
+      <section id="detail-view" class="view-panel" data-panel="detail" hidden aria-labelledby="detail-title">
+        <div class="section-heading detail-heading"><div><p class="section-kicker">Podrobný rozpočet</p><h2 id="detail-title"></h2></div><div id="detail-total" class="detail-total"></div></div>
+        <article class="panel chart-panel"><div class="panel-heading"><div><p class="panel-kicker">Grafické rozdělení</p><h3 id="detail-chart-title"></h3></div></div><div id="detail-chart" class="category-chart"></div></article>
+        <div class="panel detail-panel">
+          <div class="filter-bar">
+            <label class="search-field"><span class="visually-hidden">Hledat v položkách</span><span class="search-icon" aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Hledat název, paragraf nebo položku" autocomplete="off" /></label>
+            <label class="select-field"><span>Kategorie</span><select id="category-select"></select></label>
+            <label class="select-field"><span>Řazení</span><select id="sort-select"><option value="code-asc">Paragraf vzestupně</option><option value="amount-desc">Částka od nejvyšší</option><option value="amount-asc">Částka od nejnižší</option><option value="name-asc">Název A–Z</option></select></label>
+            <label class="select-field unit-field"><span>Jednotka</span><select id="unit-select"><option value="czk">Kč</option><option value="thousands" selected>tis. Kč</option><option value="millions">mil. Kč</option></select></label>
+            <button id="export-button" class="secondary-button" type="button">Stáhnout CSV</button>
+          </div>
+          <div class="table-meta"><p id="result-count" aria-live="polite"></p><p id="filtered-total"></p></div>
+          <div class="table-wrap" tabindex="0" aria-label="Podrobný rozpočet"><div id="paragraph-groups" class="paragraph-groups"></div></div>
+          <div id="empty-state" class="empty-state" hidden><h3>Žádné položky neodpovídají filtru</h3><p>Zkuste upravit hledaný výraz nebo vybrat jinou kategorii.</p></div>
+        </div>
+      </section>
+      <section id="investments-view" class="view-panel" data-panel="investments" hidden aria-labelledby="investments-title">
+        <div class="section-heading"><div><p class="section-kicker">Kapitálové výdaje</p><h2 id="investments-title">Plánované investice</h2></div><p class="section-note">Co obec plánuje v letošním roce vybudovat, opravit nebo pořídit?</p></div>
+        <div id="investment-kpis" class="kpi-grid kpi-grid-two"></div>
+        <div class="panel"><div class="panel-heading"><div><p class="panel-kicker">Od nejvyšší částky</p><h3>Investiční rozpočtové položky</h3></div><label class="select-field compact-select"><span>Jednotka</span><select id="investment-unit-select"><option value="czk">Kč</option><option value="thousands" selected>tis. Kč</option><option value="millions">mil. Kč</option></select></label></div><p class="context-note">Seznam vychází z kapitálových položek rozpočtu. Nejde automaticky o potvrzené samostatné projekty.</p><div id="investment-list" class="investment-list"></div></div>
+      </section>
+      <section id="changes-view" class="view-panel" data-panel="changes" hidden aria-labelledby="changes-title">
+        <div class="section-heading"><div><p class="section-kicker">Historie rozpočtu</p><h2 id="changes-title">Rozpočtové změny</h2></div></div>
+        <div class="history-flow" aria-label="Vývoj rozpočtu"><div><strong>Schválený rozpočet</strong><span>Neměnná výchozí základna</span></div><span aria-hidden="true">→</span><div><strong>Rozpočtová opatření</strong><span>Průběžné schválené změny</span></div><span aria-hidden="true">→</span><div><strong>Upravený rozpočet</strong><span>Aktuální rozpočtované částky</span></div></div>
+        <div id="changes-content" class="panel empty-notice"></div>
+      </section>
+      <section id="about-view" class="view-panel" data-panel="about" hidden aria-labelledby="about-title">
+        <div class="section-heading"><div><p class="section-kicker">Informace a souvislosti</p><h2 id="about-title">O rozpočtu</h2></div></div>
+        <div class="about-grid">
+          <article class="panel about-intro"><h3>Účel aplikace</h3><p>Finanční výbor obce Stará Huť připravil interaktivní přehled rozpočtu obce s cílem přiblížit hospodaření obce občanům srozumitelnou a přehlednou formou.</p><p>Přehled umožňuje seznámit se s příjmy, výdaji, plánovanými investicemi a postupnými změnami rozpočtu v průběhu roku.</p><p>Aplikace má informativní charakter a nenahrazuje oficiální rozpočtové dokumenty obce.</p></article>
+          <article class="panel"><h3>Identifikace rozpočtu</h3><dl id="budget-identification" class="metadata-list"></dl></article>
+          <article id="documents-panel" class="panel" hidden><h3>Oficiální dokumenty</h3><ul id="official-documents" class="link-list"></ul></article>
+        </div>
+        <section class="panel glossary-panel"><div class="panel-heading"><div><p class="panel-kicker">Stručná vysvětlení</p><h3>Slovník rozpočtových pojmů</h3></div></div><div id="glossary" class="glossary"></div></section>
+      </section>
+      <footer class="page-footer"><div><strong>Zpracoval Finanční výbor obce Stará Huť.</strong><p>Aplikace má informativní charakter a nenahrazuje oficiální rozpočtové dokumenty obce.</p><p id="footer-updated" hidden></p></div><div class="footer-links"><button class="text-button" type="button" data-open-view="about">O rozpočtu</button></div></footer>
+    </main>
+  </body>
+</html>
